@@ -39,7 +39,7 @@ export default function Home() {
         <p>
           Luna Productions is the company that owns and funds the work. It is not a single product.
           Under it sit specialised groups, each with its own remit: Neko AI for artificial
-          intelligence, Anvilluna for tools. Around them sit a runtime platform and an education
+          intelligence, Anviluna for tools. Around them sit a runtime platform and an education
           programme that will eventually become companies of their own.
         </p>
         <p>

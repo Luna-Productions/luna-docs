@@ -36,7 +36,7 @@ export const divisions: Division[] = [
   },
   {
     id: "anvil",
-    name: "Anvilluna",
+    name: "Anviluna",
     role: "Tools",
     summary:
       "Tools division. Holds the developer tooling that the rest of the ecosystem depends on.",
