@@ -43,6 +43,7 @@ npm run preview  # serve the production build
 ```
 src/
   data.ts         project, division and repository records (single source of truth)
+  nav.ts          the page list: sidebar, pager, edit links, translations table
   App.tsx         layout, navigation, routing
   components.tsx  shared presentational components
   pages/          one file per documentation page
@@ -51,6 +52,16 @@ src/
 
 Every fact about a project lives in `src/data.ts`. Adding a project means adding
 one record there; the project, repository and status views pick it up.
+
+Every page is listed in `src/nav.ts`. The sidebar, the previous/next pager, the
+"edit this page" link and the translations coverage table all read that list, so a
+page is added in three places: the component, the nav entry, and the route.
+
+## Language
+
+The site is written in English. The Translations page records that plainly, lists
+every page and its translation status, and describes what adding a language would
+take. No machine translation is published.
 
 ## Updating the documentation
 

@@ -7,28 +7,10 @@ import Repositories from "./pages/Repositories";
 import Learn from "./pages/Learn";
 import LunaScript from "./pages/LunaScript";
 import Contributing from "./pages/Contributing";
+import LunaDocs from "./pages/LunaDocs";
+import Translations from "./pages/Translations";
+import { navGroups, pages } from "./nav";
 
-const nav = [
-  { group: "Overview", items: [{ to: "/", label: "Company overview", file: "Home.tsx" }] },
-  {
-    group: "Ecosystem",
-    items: [
-      { to: "/ecosystem", label: "Divisions and platform", file: "Ecosystem.tsx" },
-      { to: "/projects", label: "Projects", file: "Projects.tsx" },
-      { to: "/repositories", label: "Repositories", file: "Repositories.tsx" },
-    ],
-  },
-  {
-    group: "Products",
-    items: [
-      { to: "/luna-script", label: "Luna Script", file: "LunaScript.tsx" },
-      { to: "/learn", label: "Luna Learn", file: "Learn.tsx" },
-    ],
-  },
-  { group: "Project", items: [{ to: "/contributing", label: "Contributing and licence", file: "Contributing.tsx" }] },
-];
-
-const pages = nav.flatMap((group) => group.items);
 const logo = `${import.meta.env.BASE_URL}brand/luna-mark.svg`;
 
 function ScrollToTop() {
@@ -111,8 +93,8 @@ export default function App() {
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return nav;
-    return nav
+    if (!needle) return navGroups;
+    return navGroups
       .map((group) => ({
         ...group,
         items: group.items.filter((item) => item.label.toLowerCase().includes(needle)),
@@ -226,8 +208,10 @@ export default function App() {
               <Route path="/ecosystem" element={<Ecosystem />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/repositories" element={<Repositories />} />
+              <Route path="/luna-docs" element={<LunaDocs />} />
               <Route path="/luna-script" element={<LunaScript />} />
               <Route path="/learn" element={<Learn />} />
+              <Route path="/translations" element={<Translations />} />
               <Route path="/contributing" element={<Contributing />} />
               <Route path="*" element={<Home />} />
             </Routes>
