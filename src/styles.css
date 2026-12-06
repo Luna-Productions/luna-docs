@@ -446,6 +446,8 @@ pre {
 
 /* ---------- pager ---------- */
 
+.edit { margin: 44px 0 0; font-size: 0.8125rem; text-align: right; }
+
 .pager {
   display: flex;
   justify-content: space-between;

@@ -8,17 +8,17 @@ import Learn from "./pages/Learn";
 import Contributing from "./pages/Contributing";
 
 const nav = [
-  { group: "Overview", items: [{ to: "/", label: "Company overview" }] },
+  { group: "Overview", items: [{ to: "/", label: "Company overview", file: "Home.tsx" }] },
   {
     group: "Ecosystem",
     items: [
-      { to: "/ecosystem", label: "Divisions and platform" },
-      { to: "/projects", label: "Projects" },
-      { to: "/repositories", label: "Repositories" },
+      { to: "/ecosystem", label: "Divisions and platform", file: "Ecosystem.tsx" },
+      { to: "/projects", label: "Projects", file: "Projects.tsx" },
+      { to: "/repositories", label: "Repositories", file: "Repositories.tsx" },
     ],
   },
-  { group: "Products", items: [{ to: "/learn", label: "Luna Learn" }] },
-  { group: "Project", items: [{ to: "/contributing", label: "Contributing and licence" }] },
+  { group: "Products", items: [{ to: "/learn", label: "Luna Learn", file: "Learn.tsx" }] },
+  { group: "Project", items: [{ to: "/contributing", label: "Contributing and licence", file: "Contributing.tsx" }] },
 ];
 
 const pages = nav.flatMap((group) => group.items);
@@ -53,6 +53,22 @@ function useTheme() {
   }, [theme]);
 
   return [theme, setTheme] as const;
+}
+
+function EditLink() {
+  const { pathname } = useLocation();
+  const page = pages.find((item) => item.to === pathname) ?? pages[0];
+  return (
+    <p className="edit">
+      <a
+        href={`https://github.com/Luna-Productions/luna-docs/edit/main/src/pages/${page.file}`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Edit this page on GitHub
+      </a>
+    </p>
+  );
 }
 
 function Pager() {
@@ -207,6 +223,7 @@ export default function App() {
               <Route path="/contributing" element={<Contributing />} />
               <Route path="*" element={<Home />} />
             </Routes>
+            <EditLink />
             <Pager />
           </main>
 
@@ -214,7 +231,7 @@ export default function App() {
             <span>© 2026 Luna Productions</span>
             <span>Documentation under MIT</span>
             <a href="https://github.com/Luna-Productions/luna-docs" target="_blank" rel="noreferrer">
-              Edit this site on GitHub
+              Repository
             </a>
           </footer>
         </div>
