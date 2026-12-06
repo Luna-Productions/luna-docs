@@ -166,7 +166,7 @@ export const projects: Project[] = [
     license: "MIT",
     status: "development",
     statusNote:
-      "New. The React application and the .NET API are scaffolded and build in CI; the course catalogue is being written.",
+      "New. The React application and the .NET API build and pass their tests in CI. The catalogue is seeded in memory; there is no database, no learner identity and no progress tracking yet.",
   },
   {
     id: "luna-docs",
