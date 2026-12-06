@@ -4,9 +4,10 @@ import { projects, repoUrl } from "../data";
 const stack = [
   { layer: "Front end", choice: "React 18 + TypeScript, built with Vite" },
   { layer: "API", choice: "ASP.NET Core minimal API on .NET 8" },
+  { layer: "Data service", choice: "PHP 8.2+, which organises and filters the catalogue over the same JSON contract" },
   { layer: "Data", choice: "JSON catalogue embedded in the API assembly; EF Core + SQLite is the planned next step" },
   { layer: "Contract", choice: "JSON over HTTP, versioned under /api/v1" },
-  { layer: "Tests", choice: "Vitest (21 tests) for the front end, xUnit (10 tests) for the API" },
+  { layer: "Tests", choice: "Vitest (21) for the front end, xUnit (10) for the API, plain PHP (16) for the data service" },
   { layer: "Deployment", choice: "Cloudflare Pages, rebuilt from the repository on every push to main" },
   { layer: "CI", choice: "GitHub Actions: build and test both halves on every push" },
 ];
@@ -40,6 +41,13 @@ export default function Learn() {
           The front end is a React single-page application. The API is deliberately conventional: a
           small number of resources, JSON, and no framework-specific magic, so the teaching material
           stays readable a year from now.
+        </p>
+        <p>
+          The catalogue has two interchangeable backends: the ASP.NET Core API and a PHP data service.
+          PHP does the organising and filtering and nothing else — no templates, no rendering. The
+          interface stays React and TypeScript, and both backends answer the same JSON, so switching
+          between them is a base URL. The deployed static build uses neither and filters in the
+          browser.
         </p>
       </div>
 
