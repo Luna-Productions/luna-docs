@@ -80,8 +80,8 @@ npm run dev`}</pre>
 
       <p className="small muted">
         Source:{" "}
-        <a href={repoUrl("Luna-learn-")} target="_blank" rel="noreferrer">
-          Luna-Productions/Luna-learn- ↗
+        <a href={repoUrl("Luna-learn")} target="_blank" rel="noreferrer">
+          Luna-Productions/Luna-learn ↗
         </a>
       </p>
     </>

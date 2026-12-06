@@ -158,7 +158,7 @@ export const projects: Project[] = [
     id: "luna-learn",
     name: "Luna Learn",
     division: "learn",
-    repo: "Luna-learn-",
+    repo: "Luna-learn",
     tagline: "Learning platform for the ecosystem",
     description:
       "Courses, lessons and progress tracking, built as a React front end against a .NET API so the teaching material is usable on its own.",
@@ -226,7 +226,7 @@ export const repositories: Repository[] = [
     note: "Neko Code training programme and data tooling.",
   },
   {
-    name: "Luna-learn-",
+    name: "Luna-learn",
     visibility: "public",
     language: "TypeScript",
     license: "MIT",
