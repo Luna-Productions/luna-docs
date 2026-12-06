@@ -1,5 +1,9 @@
 # Luna Docs
 
+[![CI](https://github.com/Luna-Productions/luna-docs/actions/workflows/ci.yml/badge.svg)](https://github.com/Luna-Productions/luna-docs/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![React](https://img.shields.io/badge/React-18-61DAFB.svg)](package.json)
+
 The company and ecosystem documentation for **Luna Productions**, published at
 <https://luna-productions.github.io/luna-docs/>.
 
