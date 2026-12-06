@@ -4,9 +4,9 @@ import { projects, repoUrl } from "../data";
 const stack = [
   { layer: "Front end", choice: "React 18 + TypeScript, built with Vite" },
   { layer: "API", choice: "ASP.NET Core minimal API on .NET 8" },
-  { layer: "Data", choice: "In-memory catalogue today; EF Core + SQLite is the planned next step" },
+  { layer: "Data", choice: "JSON catalogue embedded in the API assembly; EF Core + SQLite is the planned next step" },
   { layer: "Contract", choice: "JSON over HTTP, versioned under /api/v1" },
-  { layer: "Tests", choice: "Vitest (5 tests) for the front end, xUnit (6 tests) for the API" },
+  { layer: "Tests", choice: "Vitest (5 tests) for the front end, xUnit (8 tests) for the API" },
   { layer: "CI", choice: "GitHub Actions: build and test both halves on every push" },
 ];
 
@@ -62,6 +62,47 @@ export default function Learn() {
         </table>
       </div>
 
+      <h2>The first three courses</h2>
+      <div className="prose">
+        <p>
+          Nine lessons are written, each grounded in the repository documentation it teaches. Every
+          lesson ends with a question or an exercise, because a claim you cannot check is not a lesson.
+        </p>
+      </div>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Level</th>
+              <th>Lessons</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className="name">Getting started with the Luna ecosystem</td>
+              <td>Introductory</td>
+              <td>
+                The shape of the ecosystem · Reading project status honestly · Your first build
+              </td>
+            </tr>
+            <tr>
+              <td className="name">Reading AvanT capability reports</td>
+              <td>Intermediate</td>
+              <td>
+                The doctor report · Fabric, devices and the construction compiler · Reading execution
+                evidence
+              </td>
+            </tr>
+            <tr>
+              <td className="name">Inside the MoonLn runtime</td>
+              <td>Advanced</td>
+              <td>One stable boundary · The C ABI and .NetMoon · MoIR v0 and its limits</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2>Running it locally</h2>
       <pre>{`# api — http://localhost:5000
 cd api/LunaLearn.Api
@@ -73,9 +114,9 @@ npm install
 npm run dev`}</pre>
 
       <Callout tone="warn" title="Early stage">
-        The scaffold builds, both test suites pass, and CI runs on every push. The catalogue is seeded
-        in memory: there is no database, no accounts and no progress tracking yet, and the documentation
-        says so rather than implying otherwise.
+        Three courses and nine lessons exist, both test suites pass, and CI runs on every push. There
+        is no database, no accounts and no progress tracking yet. The lesson text ships inside the API
+        assembly, so editing a lesson needs a build and a deploy.
       </Callout>
 
       <p className="small muted">
