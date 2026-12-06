@@ -5,6 +5,7 @@ import Ecosystem from "./pages/Ecosystem";
 import Projects from "./pages/Projects";
 import Repositories from "./pages/Repositories";
 import Learn from "./pages/Learn";
+import LunaScript from "./pages/LunaScript";
 import Contributing from "./pages/Contributing";
 
 const nav = [
@@ -17,7 +18,13 @@ const nav = [
       { to: "/repositories", label: "Repositories", file: "Repositories.tsx" },
     ],
   },
-  { group: "Products", items: [{ to: "/learn", label: "Luna Learn", file: "Learn.tsx" }] },
+  {
+    group: "Products",
+    items: [
+      { to: "/luna-script", label: "Luna Script", file: "LunaScript.tsx" },
+      { to: "/learn", label: "Luna Learn", file: "Learn.tsx" },
+    ],
+  },
   { group: "Project", items: [{ to: "/contributing", label: "Contributing and licence", file: "Contributing.tsx" }] },
 ];
 
@@ -219,6 +226,7 @@ export default function App() {
               <Route path="/ecosystem" element={<Ecosystem />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/repositories" element={<Repositories />} />
+              <Route path="/luna-script" element={<LunaScript />} />
               <Route path="/learn" element={<Learn />} />
               <Route path="/contributing" element={<Contributing />} />
               <Route path="*" element={<Home />} />

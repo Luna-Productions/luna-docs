@@ -6,7 +6,8 @@ const stack = [
   { layer: "API", choice: "ASP.NET Core minimal API on .NET 8" },
   { layer: "Data", choice: "JSON catalogue embedded in the API assembly; EF Core + SQLite is the planned next step" },
   { layer: "Contract", choice: "JSON over HTTP, versioned under /api/v1" },
-  { layer: "Tests", choice: "Vitest (5 tests) for the front end, xUnit (8 tests) for the API" },
+  { layer: "Tests", choice: "Vitest (21 tests) for the front end, xUnit (10 tests) for the API" },
+  { layer: "Deployment", choice: "Cloudflare Pages, rebuilt from the repository on every push to main" },
   { layer: "CI", choice: "GitHub Actions: build and test both halves on every push" },
 ];
 
@@ -114,9 +115,10 @@ npm install
 npm run dev`}</pre>
 
       <Callout tone="warn" title="Early stage">
-        Three courses and nine lessons exist, both test suites pass, and CI runs on every push. There
-        is no database, no accounts and no progress tracking yet. The lesson text ships inside the API
-        assembly, so editing a lesson needs a build and a deploy.
+        Four courses and thirteen lessons exist, both test suites pass, and CI runs on every push. The
+        site has full-text search, a configuration panel and reading progress that survives a reload.
+        There is no database and there are no accounts: progress lives in the browser. The lesson text
+        ships inside the API assembly, so editing a lesson needs a build and a deploy.
       </Callout>
 
       <p className="small muted">
